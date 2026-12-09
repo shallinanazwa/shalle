@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECHNOVA 2026 - Technology Workshop & Seminar</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#fff9d9,#fff4c2,#eaffef,#fff0f7);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    color:#26352c;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 7%;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(15px);
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:800;
+    color:#278653;
+}
+
+.logo span{
+    color:#ed719b;
+}
+
+.navbar ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+}
+
+.navbar a:hover{
+    color:#e86f98;
+}
+
+/* HERO */
+.hero{
+    min-height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:70px 20px;
+    background:
+        linear-gradient(135deg,rgba(255,249,190,.95),rgba(255,232,174,.9),rgba(222,255,232,.9));
+    border-radius:0 0 55px 55px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.badge{
+    display:inline-block;
+    padding:9px 18px;
+    border-radius:30px;
+    background:#fff;
+    color:#d95d86;
+    font-weight:700;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,80px);
+    color:#23794a;
+    margin-bottom:10px;
+}
+
+.hero h1 span{
+    color:#ed719b;
+}
+
+.hero h2{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.7;
+}
+
+.hero-info{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.hero-info div{
+    background:rgba(255,255,255,.8);
+    padding:12px 20px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+/* GENERAL */
+section{
+    padding:70px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:35px;
+    color:#267b4d;
+}
+
+.section-title p{
+    margin-top:8px;
+    color:#666;
+}
+
+/* ABOUT */
+.about-text{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top:35px;
+}
+
+.card{
+    background:rgba(255,255,255,.82);
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+}
+
+.card .icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#d96891;
+    margin-bottom:10px;
+}
+
+/* INFO */
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.info-card{
+    background:#fff;
+    padding:25px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 7px 20px rgba(0,0,0,.07);
+}
+
+.info-card h3{
+    color:#287e50;
+    margin:10px 0;
+}
+
+/* FORM */
+.form-container{
+    max-width:1100px;
+    margin:auto;
+    background:rgba(255,255,255,.92);
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 10px 35px rgba(0,0,0,.1);
+}
+
+.form-section-title{
+    color:#277d4e;
+    border-bottom:2px solid #ffd7e3;
+    padding-bottom:10px;
+    margin:30px 0 20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+label{
+    font-weight:600;
+    margin-bottom:7px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+    background:#fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#67b888;
+    box-shadow:0 0 0 3px rgba(103,184,136,.12);
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+/* PHOTO */
+.photo-area{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.photo-preview{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #ffd4e2;
+    display:block;
+    margin:10px auto 15px;
+    background:#f7f7f7;
+}
+
+.photo-placeholder{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+    color:#aaa;
+}
+
+/* CHECKBOX */
+.checkbox-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.checkbox-item{
+    background:#fff8fb;
+    border:1px solid #ffd6e4;
+    padding:12px;
+    border-radius:12px;
+}
+
+.checkbox-item label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0;
+    cursor:pointer;
+}
+
+.checkbox-item input{
+    width:auto;
+}
+
+/* PRICE */
+.price-box{
+    background:linear-gradient(135deg,#e9ffef,#fff0f7);
+    padding:25px;
+    border-radius:20px;
+    margin-top:25px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+}
+
+.total{
+    border-top:2px dashed #ccc;
+    margin-top:15px;
+    padding-top:15px;
+    font-size:24px;
+    font-weight:800;
+    color:#d85e87;
+}
+
+/* PAYMENT */
+.payment-info{
+    margin-top:15px;
+    padding:18px;
+    border-radius:15px;
+    background:#fff9df;
+    border-left:5px solid #f2c94c;
+    display:none;
+}
+
+.check-data{
+    margin-top:25px;
+    padding:18px 20px;
+    background:#fff8d9;
+    border:1px solid #f2d66d;
+    border-radius:15px;
+    color:#6d5a17;
+}
+
+.check-data p{
+    margin-top:6px;
+    font-size:14px;
+}
+
+.submit-btn{
+    width:100%;
+    margin-top:25px;
+    padding:17px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(90deg,#4aa96c,#ed719b);
+    color:white;
+    font-size:17px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+/* TABLE */
+.table-container{
+    overflow-x:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.search-box{
+    max-width:500px;
+    margin:0 auto 25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:1200px;
+}
+
+th{
+    background:#dff7e7;
+    color:#277449;
+    padding:14px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+}
+
+td img{
+    width:55px;
+    height:55px;
+    object-fit:cover;
+    border-radius:50%;
+}
+
+.action-btn{
+    border:none;
+    padding:7px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    margin:2px;
+}
+
+.edit-btn{
+    background:#fff0b8;
+}
+
+.delete-btn{
+    background:#ffd5df;
+}
+
+.print-btn{
+    background:#dff3ff;
+}
+
+/* CONTACT */
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.contact-card{
+    text-align:center;
+    padding:30px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 7px 20px rgba(0,0,0,.07);
+}
+
+.contact-card .icon{
+    font-size:35px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    background:#267b4d;
+    color:white;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .cards,
+    .info-grid,
+    .contact-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .checkbox-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px){
+    .navbar{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .navbar ul{
+        gap:12px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .form-container{
+        padding:22px;
+    }
+
+    .form-grid,
+    .cards,
+    .info-grid,
+    .contact-grid,
+    .checkbox-grid{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:50px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">TECH<span>NOVA</span> 2026</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#registrasi">Registrasi</a></li>
+        <li><a href="#peserta">Peserta</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="badge">✨ Technology Event 2026</div>
+
+        <h1>TECH<span>NOVA</span> 2026</h1>
+
+        <h2>Technology Workshop & Seminar</h2>
+
+        <p>
+            Learn • Create • Innovate Together
+        </p>
+
+        <div class="hero-info">
+            <div>📅 21 November 2026</div>
+            <div>📍 Medan, Sumatera Utara</div>
+            <div>💻 Technology Workshop</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="section-title">
+        <h2>💡 Tentang TECHNOVA</h2>
+        <p>Belajar teknologi dengan cara yang interaktif dan menyenangkan</p>
+    </div>
+
+    <div class="about-text">
+
+        <p>
+            <b>TECHNOVA 2026</b> adalah kegiatan workshop dan seminar
+            teknologi yang dirancang untuk memberikan pengalaman belajar
+            mengenai perkembangan teknologi digital.
+        </p>
+
+        <p>
+            Peserta tidak hanya mendapatkan materi, tetapi juga dapat
+            mengikuti kegiatan praktik, berdiskusi, membangun relasi,
+            serta mendapatkan pengalaman baru dalam bidang teknologi.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Learn</h3>
+            <p>
+                Mendapatkan wawasan dan pengetahuan mengenai
+                perkembangan teknologi.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Practice</h3>
+            <p>
+                Mengembangkan kemampuan melalui workshop dan
+                kegiatan praktik.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Connect</h3>
+            <p>
+                Bertemu dengan peserta lain dan membangun koneksi
+                dalam bidang teknologi.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INFO -->
+<section>
+
+    <div class="section-title">
+        <h2>🌟 Event Highlights</h2>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <div class="icon">💻</div>
+            <h3>Workshop</h3>
+            <p>Praktik langsung teknologi.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">🎤</div>
+            <h3>Seminar</h3>
+            <p>Insight dari dunia teknologi.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">🤝</div>
+            <h3>Networking</h3>
+            <p>Memperluas koneksi.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">🏆</div>
+            <h3>Sertifikat</h3>
+            <p>Sertifikat peserta event.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REGISTRATION -->
+<section id="registrasi">
+
+    <div class="section-title">
+        <h2>📝 Form Registrasi</h2>
+        <p>Silakan isi data dengan benar</p>
+    </div>
+
+    <div class="form-container">
+
+        <form id="registrationForm">
+
+            <!-- PHOTO -->
+            <div class="photo-area">
+
+                <label>Foto Profil</label>
+
+                <div class="photo-preview photo-placeholder" id="photoPreview">
+                    👤
+                </div>
+
+                <input
+                    type="file"
+                    id="photo"
+                    accept="image/*"
+                >
+
+            </div>
+
+            <!-- PERSONAL -->
+            <h3 class="form-section-title">👤 Data Pribadi</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input
+                        type="text"
+                        id="nama"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>NIM / NIS / ID Peserta *</label>
+                    <input
+                        type="text"
+                        id="idpeserta"
+                        placeholder="Contoh: 23123456"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="contoh@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor WhatsApp *</label>
+                    <input
+                        type="tel"
+                        id="whatsapp"
+                        placeholder="08xxxxxxxxxx"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Jenis Kelamin *</label>
+                    <select id="gender" required>
+                        <option value="">-- Pilih --</option>
+                        <option>Laki-laki</option>
+                        <option>Perempuan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Status *</label>
+                    <select id="status" required>
+                        <option value="">-- Pilih Status --</option>
+                        <option>Mahasiswa</option>
+                        <option>Pelajar</option>
+                        <option>Dosen</option>
+                        <option>Guru</option>
+                        <option>Umum</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Asal Institusi *</label>
+                    <input
+                        type="text"
+                        id="institusi"
+                        placeholder="Universitas / Sekolah / Instansi"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Program Studi / Jurusan *</label>
+                    <input
+                        type="text"
+                        id="prodi"
+                        placeholder="Contoh: Manajemen Informatika"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Semester / Tingkat Pendidikan *</label>
+
+                    <select id="semester" required>
+
+                        <option value="">
+                            -- Pilih Semester / Tingkat --
+                        </option>
+
+                        <option value="D1">D1</option>
+                        <option value="D2">D2</option>
+                        <option value="D3">D3</option>
+                        <option value="D4">D4</option>
+
+                        <option value="Semester 1">Semester 1</option>
+                        <option value="Semester 2">Semester 2</option>
+                        <option value="Semester 3">Semester 3</option>
+                        <option value="Semester 4">Semester 4</option>
+                        <option value="Semester 5">Semester 5</option>
+                        <option value="Semester 6">Semester 6</option>
+                        <option value="Semester 7">Semester 7</option>
+                        <option value="Semester 8">Semester 8</option>
+
+                        <option value="Lainnya">Lainnya</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Kota / Kabupaten *</label>
+                    <input
+                        type="text"
+                        id="kota"
+                        placeholder="Contoh: Medan"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Kode Pos *</label>
+                    <input
+                        type="text"
+                        id="kodepos"
+                        placeholder="Contoh: 20222"
+                        maxlength="5"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Lahir *</label>
+                    <input
+                        type="date"
+                        id="lahir"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label>Alamat Lengkap *</label>
+                    <textarea
+                        id="alamat"
+                        placeholder="Masukkan alamat lengkap"
+                        required
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <!-- PREFERENCES -->
+            <h3 class="form-section-title">💚 Preferensi Peserta</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Hobi</label>
+                    <input
+                        type="text"
+                        id="hobi"
+                        placeholder="Contoh: Membaca, desain, coding"
+                    >
+                </div>
+
+                <div class="form-group full">
+
+                    <label>Minat Teknologi</label>
+
+                    <div class="checkbox-grid">
+
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="minat" value="Web Development">
+                                Web Development
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="minat" value="UI/UX Design">
+                                UI/UX Design
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="minat" value="Artificial Intelligence">
+                                Artificial Intelligence
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="minat" value="Cyber Security">
+                                Cyber Security
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="minat" value="Data Science">
+                                Data Science
+                            </label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="minat" value="Digital Marketing">
+                                Digital Marketing
+                            </label>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- WORKSHOP -->
+            <h3 class="form-section-title">💻 Pilihan Workshop</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Workshop *</label>
+
+                    <select id="workshop" required onchange="calculateTotal()">
+
+                        <option value="" data-price="0">
+                            -- Pilih Workshop --
+                        </option>
+
+                        <option value="Web Development" data-price="75000">
+                            Web Development - Rp75.000
+                        </option>
+
+                        <option value="UI/UX Design" data-price="70000">
+                            UI/UX Design - Rp70.000
+                        </option>
+
+                        <option value="Artificial Intelligence" data-price="85000">
+                            Artificial Intelligence - Rp85.000
+                        </option>
+
+                        <option value="Cyber Security" data-price="90000">
+                            Cyber Security - Rp90.000
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Tiket *</label>
+
+                    <select id="ticket" required onchange="calculateTotal()">
+
+                        <option value="" data-price="0">
+                            -- Pilih Tiket --
+                        </option>
+
+                        <option value="Regular" data-price="25000">
+                            Regular - Rp25.000
+                        </option>
+
+                        <option value="VIP" data-price="50000">
+                            VIP - Rp50.000
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- PAYMENT -->
+            <h3 class="form-section-title">💳 Pembayaran</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Metode Pembayaran *</label>
+
+                    <select id="payment" required onchange="showPaymentInfo()">
+
+                        <option value="">
+                            -- Pilih Pembayaran --
+                        </option>
+
+                        <option value="QRIS">QRIS</option>
+                        <option value="DANA">DANA</option>
+                        <option value="GoPay">GoPay</option>
+                        <option value="OVO">OVO</option>
+                        <option value="BSI">BSI</option>
+                        <option value="BCA">BCA</option>
+                        <option value="Mandiri">Mandiri</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Nama Pengirim / Pemilik Rekening *</label>
+
+                    <input
+                        type="text"
+                        id="pemilik"
+                        placeholder="Nama pemilik pembayaran"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Tanggal Pembayaran *</label>
+
+                    <input
+                        type="date"
+                        id="tanggalBayar"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Nomor Transaksi / Referensi *</label>
+
+                    <input
+                        type="text"
+                        id="referensi"
+                        placeholder="Contoh: TRX123456"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="payment-info" id="paymentInfo"></div>
+
+            <!-- TOTAL -->
+            <div class="price-box">
+
+                <div class="price-row">
+                    <span>Harga Workshop</span>
+                    <strong id="workshopPrice">Rp0</strong>
+                </div>
+
+                <div class="price-row">
+                    <span>Harga Tiket</span>
+                    <strong id="ticketPrice">Rp0</strong>
+                </div>
+
+                <div class="price-row total">
+                    <span>Total</span>
+                    <span id="totalPrice">Rp0</span>
+                </div>
+
+            </div>
+
+            <!-- WARNING -->
+            <div class="check-data">
+
+                ⚠️
+                <b>Periksa kembali data Anda sebelum mengirim.</b>
+
+                <p>
+                    Pastikan nama, email, nomor WhatsApp, institusi,
+                    pilihan workshop, dan data pembayaran sudah benar.
+                </p>
+
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                🎟️ DAFTAR SEKARANG
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- PARTICIPANTS -->
+<section id="peserta">
+
+    <div class="section-title">
+
+        <h2>👥 Data Peserta</h2>
+
+        <p>
+            Data peserta yang sudah melakukan registrasi
+        </p>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="🔍 Cari nama, ID, email, atau institusi..."
+            onkeyup="displayData()"
+        >
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>No</th>
+                    <th>Foto</th>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>WhatsApp</th>
+                    <th>Institusi</th>
+                    <th>Prodi</th>
+                    <th>Semester</th>
+                    <th>Workshop</th>
+                    <th>Tiket</th>
+                    <th>Pembayaran</th>
+                    <th>Total</th>
+                    <th>Aksi</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="participantTable"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="kontak">
+
+    <div class="section-title">
+
+        <h2>📞 Hubungi Kami</h2>
+
+        <p>
+            Informasi dan bantuan registrasi TECHNOVA 2026
+        </p>
+
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+
+            <div class="icon">📱</div>
+
+            <h3>WhatsApp</h3>
+
+            <p>0895-3763-77042</p>
+
+        </div>
+
+        <div class="contact-card">
+
+            <div class="icon">📧</div>
+
+            <h3>Email</h3>
+
+            <p>technova.event@gmail.com</p>
+
+        </div>
+
+        <div class="contact-card">
+
+            <div class="icon">📍</div>
+
+            <h3>Lokasi</h3>
+
+            <p>Medan, Sumatera Utara</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 TECHNOVA — Technology Workshop & Seminar
+    </p>
+
+    <p>
+        Learn • Create • Innovate Together 💚
+    </p>
+
+</footer>
+
+
+<script>
+
+/* ===============================
+   DATA STORAGE
+================================ */
+
+let participants = JSON.parse(
+    localStorage.getItem("technovaParticipants")
+) || [];
+
+let editIndex = -1;
+
+let currentPhoto = "";
+
+
+/* ===============================
+   FORMAT RUPIAH
+================================ */
+
+function rupiah(number){
+
+    return new Intl.NumberFormat(
+        "id-ID",
+        {
+            style:"currency",
+            currency:"IDR",
+            minimumFractionDigits:0
+        }
+    ).format(number);
+
+}
+
+
+/* ===============================
+   PHOTO PREVIEW
+================================ */
+
+document
+.getElementById("photo")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        currentPhoto = e.target.result;
+
+        const preview =
+            document.getElementById("photoPreview");
+
+        preview.innerHTML = "";
+
+        preview.classList.remove(
+            "photo-placeholder"
+        );
+
+        preview.style.backgroundImage =
+            "url('" + currentPhoto + "')";
+
+        preview.style.backgroundSize = "cover";
+        preview.style.backgroundPosition = "center";
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* ===============================
+   CALCULATE TOTAL
+================================ */
+
+function calculateTotal(){
+
+    const workshop =
+        document.getElementById("workshop");
+
+    const ticket =
+        document.getElementById("ticket");
+
+    const workshopPrice =
+        Number(
+            workshop.options[
+                workshop.selectedIndex
+            ].dataset.price || 0
+        );
+
+    const ticketPrice =
+        Number(
+            ticket.options[
+                ticket.selectedIndex
+            ].dataset.price || 0
+        );
+
+    const total =
+        workshopPrice + ticketPrice;
+
+    document.getElementById(
+        "workshopPrice"
+    ).textContent = rupiah(workshopPrice);
+
+    document.getElementById(
+        "ticketPrice"
+    ).textContent = rupiah(ticketPrice);
+
+    document.getElementById(
+        "totalPrice"
+    ).textContent = rupiah(total);
+
+    return total;
+}
+
+
+/* ===============================
+   PAYMENT INFO
+================================ */
+
+function showPaymentInfo(){
+
+    const payment =
+        document.getElementById("payment").value;
+
+    const info =
+        document.getElementById("paymentInfo");
+
+    if(!payment){
+
+        info.style.display = "none";
+        return;
+
+    }
+
+    let text = "";
+
+    if(payment === "DANA"){
+        text =
+        "<b>DANA</b><br>" +
+        "Nomor: 0895-3763-77042<br>" +
+        "Atas Nama: TECHNOVA EVENT";
+    }
+
+    else if(payment === "GoPay"){
+        text =
+        "<b>GoPay</b><br>" +
+        "Nomor: 0895-3763-77042<br>" +
+        "Atas Nama: TECHNOVA EVENT";
+    }
+
+    else if(payment === "OVO"){
+        text =
+        "<b>OVO</b><br>" +
+        "Nomor: 0895-3763-77042<br>" +
+        "Atas Nama: TECHNOVA EVENT";
+    }
+
+    else if(payment === "QRIS"){
+        text =
+        "<b>QRIS</b><br>" +
+        "Silakan lakukan pembayaran melalui QRIS TECHNOVA EVENT.";
+    }
+
+    else if(payment === "BSI"){
+        text =
+        "<b>Bank BSI</b><br>" +
+        "No. Rekening: 7123456789<br>" +
+        "Atas Nama: TECHNOVA EVENT";
+    }
+
+    else if(payment === "BCA"){
+        text =
+        "<b>Bank BCA</b><br>" +
+        "No. Rekening: 1234567890<br>" +
+        "Atas Nama: TECHNOVA EVENT";
+    }
+
+    else if(payment === "Mandiri"){
+        text =
+        "<b>Bank Mandiri</b><br>" +
+        "No. Rekening: 1400012345678<br>" +
+        "Atas Nama: TECHNOVA EVENT";
+    }
+
+    info.innerHTML = text;
+
+    info.style.display = "block";
+}
+
+
+/* ===============================
+   GET MINAT
+================================ */
+
+function getInterests(){
+
+    const checked =
+        document.querySelectorAll(
+            'input[name="minat"]:checked'
+        );
+
+    return Array.from(checked)
+        .map(item => item.value);
+
+}
+
+
+/* ===============================
+   FORM SUBMIT
+================================ */
+
+document
+.getElementById("registrationForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const total =
+        calculateTotal();
+
+    if(total <= 0){
+
+        alert(
+            "Silakan pilih workshop dan tiket terlebih dahulu."
+        );
+
+        return;
+    }
+
+    const data = {
+
+        photo: currentPhoto,
+
+        nama:
+            document.getElementById("nama").value,
+
+        idpeserta:
+            document.getElementById("idpeserta").value,
+
+        email:
+            document.getElementById("email").value,
+
+        whatsapp:
+            document.getElementById("whatsapp").value,
+
+        gender:
+            document.getElementById("gender").value,
+
+        status:
+            document.getElementById("status").value,
+
+        institusi:
+            document.getElementById("institusi").value,
+
+        prodi:
+            document.getElementById("prodi").value,
+
+        semester:
+            document.getElementById("semester").value,
+
+        kota:
+            document.getElementById("kota").value,
+
+        kodepos:
+            document.getElementById("kodepos").value,
+
+        lahir:
+            document.getElementById("lahir").value,
+
+        alamat:
+            document.getElementById("alamat").value,
+
+        hobi:
+            document.getElementById("hobi").value,
+
+        minat:
+            getInterests(),
+
+        workshop:
+            document.getElementById("workshop").value,
+
+        ticket:
+            document.getElementById("ticket").value,
+
+        payment:
+            document.getElementById("payment").value,
+
+        pemilik:
+            document.getElementById("pemilik").value,
+
+        tanggalBayar:
+            document.getElementById("tanggalBayar").value,
+
+        referensi:
+            document.getElementById("referensi").value,
+
+        total: total
+
+    };
+
+
+    /* EDIT */
+
+    if(editIndex !== -1){
+
+        participants[editIndex] = data;
+
+        editIndex = -1;
+
+        alert(
+            "Data peserta berhasil diperbarui! ✅"
+        );
+
+    }
+
+    /* TAMBAH */
+
+    else{
+
+        participants.push(data);
+
+        alert(
+            "Registrasi berhasil! 🎉"
+        );
+
+    }
+
+
+    localStorage.setItem(
+        "technovaParticipants",
+        JSON.stringify(participants)
+    );
+
+
+    this.reset();
+
+    currentPhoto = "";
+
+    const preview =
+        document.getElementById("photoPreview");
+
+    preview.innerHTML = "👤";
+
+    preview.classList.add(
+        "photo-placeholder"
+    );
+
+    preview.style.backgroundImage = "";
+
+    document.getElementById(
+        "paymentInfo"
+    ).style.display = "none";
+
+    calculateTotal();
+
+    displayData();
+
+    document
+        .getElementById("peserta")
+        .scrollIntoView();
+
+});
+
+
+/* ===============================
+   DISPLAY DATA
+================================ */
+
+function displayData(){
+
+    const tbody =
+        document.getElementById(
+            "participantTable"
+        );
+
+    const search =
+        document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+    tbody.innerHTML = "";
+
+    const filtered =
+        participants.filter(item =>
+
+            item.nama
+                .toLowerCase()
+                .includes(search)
+
+            ||
+
+            item.idpeserta
+                .toLowerCase()
+                .includes(search)
+
+            ||
+
+            item.email
+                .toLowerCase()
+                .includes(search)
+
+            ||
+
+            item.institusi
+                .toLowerCase()
+                .includes(search)
+
+        );
+
+
+    filtered.forEach(
+        (item, index) => {
+
+            const originalIndex =
+                participants.indexOf(item);
+
+            const row =
+                document.createElement("tr");
+
+
+            row.innerHTML = `
+
+                <td>${index + 1}</td>
+
+                <td>
+                    ${
+                        item.photo
+                        ?
+                        `<img src="${item.photo}">`
+                        :
+                        "👤"
+                    }
+                </td>
+
+                <td>${item.idpeserta}</td>
+
+                <td>${item.nama}</td>
+
+                <td>${item.email}</td>
+
+                <td>${item.whatsapp}</td>
+
+                <td>${item.institusi}</td>
+
+                <td>${item.prodi}</td>
+
+                <td>${item.semester}</td>
+
+                <td>${item.workshop}</td>
+
+                <td>${item.ticket}</td>
+
+                <td>${item.payment}</td>
+
+                <td>
+                    <b>${rupiah(item.total)}</b>
+                </td>
+
+                <td>
+
+                    <button
+                        class="action-btn edit-btn"
+                        onclick="editData(${originalIndex})"
+                    >
+                        ✏️ Edit
+                    </button>
+
+                    <button
+                        class="action-btn delete-btn"
+                        onclick="deleteData(${originalIndex})"
+                    >
+                        🗑️ Hapus
+                    </button>
+
+                    <button
+                        class="action-btn print-btn"
+                        onclick="printReceipt(${originalIndex})"
+                    >
+                        🖨️ Cetak
+                    </button>
+
+                </td>
+
+            `;
+
+            tbody.appendChild(row);
+
+        }
+    );
+
+}
+
+
+/* ===============================
+   EDIT DATA
+================================ */
+
+function editData(index){
+
+    const item =
+        participants[index];
+
+    document.getElementById("nama").value =
+        item.nama;
+
+    document.getElementById("idpeserta").value =
+        item.idpeserta;
+
+    document.getElementById("email").value =
+        item.email;
+
+    document.getElementById("whatsapp").value =
+        item.whatsapp;
+
+    document.getElementById("gender").value =
+        item.gender;
+
+    document.getElementById("status").value =
+        item.status;
+
+    document.getElementById("institusi").value =
+        item.institusi;
+
+    document.getElementById("prodi").value =
+        item.prodi;
+
+    document.getElementById("semester").value =
+        item.semester;
+
+    document.getElementById("kota").value =
+        item.kota;
+
+    document.getElementById("kodepos").value =
+        item.kodepos;
+
+    document.getElementById("lahir").value =
+        item.lahir;
+
+    document.getElementById("alamat").value =
+        item.alamat;
+
+    document.getElementById("hobi").value =
+        item.hobi;
+
+    document.getElementById("workshop").value =
+        item.workshop;
+
+    document.getElementById("ticket").value =
+        item.ticket;
+
+    document.getElementById("payment").value =
+        item.payment;
+
+    document.getElementById("pemilik").value =
+        item.pemilik;
+
+    document.getElementById("tanggalBayar").value =
+        item.tanggalBayar;
+
+    document.getElementById("referensi").value =
+        item.referensi;
+
+
+    document
+        .querySelectorAll(
+            'input[name="minat"]'
+        )
+        .forEach(box => {
+
+            box.checked =
+                item.minat.includes(box.value);
+
+        });
+
+
+    currentPhoto =
+        item.photo || "";
+
+
+    if(item.photo){
+
+        const preview =
+            document.getElementById(
+                "photoPreview"
+            );
+
+        preview.innerHTML = "";
+
+        preview.classList.remove(
+            "photo-placeholder"
+        );
+
+        preview.style.backgroundImage =
+            "url('" + item.photo + "')";
+
+        preview.style.backgroundSize =
+            "cover";
+
+        preview.style.backgroundPosition =
+            "center";
+
+    }
+
+
+    editIndex = index;
+
+    calculateTotal();
+
+    showPaymentInfo();
+
+
+    document
+        .getElementById("registrasi")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+/* ===============================
+   DELETE
+================================ */
+
+function deleteData(index){
+
+    const confirmDelete =
+        confirm(
+            "Apakah Anda yakin ingin menghapus data peserta ini?"
+        );
+
+    if(!confirmDelete) return;
+
+    participants.splice(index,1);
+
+    localStorage.setItem(
+        "technovaParticipants",
+        JSON.stringify(participants)
+    );
+
+    displayData();
+
+}
+
+
+/* ===============================
+   PRINT RECEIPT
+================================ */
+
+function printReceipt(index){
+
+    const item =
+        participants[index];
+
+    const photo =
+        item.photo
+        ?
+        `<img src="${item.photo}"
+              style="width:100px;
+              height:100px;
+              border-radius:50%;
+              object-fit:cover;">`
+        :
+        `<div style="font-size:60px;">👤</div>`;
+
+
+    const receipt = `
+
+    <!DOCTYPE html>
+
+    <html>
+
+    <head>
+
+        <title>Struk TECHNOVA 2026</title>
+
+        <style>
+
+            body{
+                font-family:Arial;
+                padding:30px;
+                color:#333;
+            }
+
+            .receipt{
+                max-width:700px;
+                margin:auto;
+                border:2px solid #287b4e;
+                padding:30px;
+                border-radius:20px;
+            }
+
+            h1{
+                color:#287b4e;
+                text-align:center;
+            }
+
+            h3{
+                color:#d96891;
+                border-bottom:1px solid #ddd;
+                padding-bottom:8px;
+            }
+
+            .photo{
+                text-align:center;
+                margin:20px;
+            }
+
+            table{
+                width:100%;
+                border-collapse:collapse;
+            }
+
+            td{
+                padding:8px;
+                border-bottom:1px solid #eee;
+            }
+
+            .total{
+                font-size:20px;
+                font-weight:bold;
+                color:#d96891;
+            }
+
+            .center{
+                text-align:center;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <div class="receipt">
+
+            <h1>TECHNOVA 2026</h1>
+
+            <p class="center">
+                Technology Workshop & Seminar
+            </p>
+
+            <div class="photo">
+                ${photo}
+            </div>
+
+            <h3>Data Peserta</h3>
+
+            <table>
+
+                <tr>
+                    <td><b>Nama</b></td>
+                    <td>${item.nama}</td>
+                </tr>
+
+                <tr>
+                    <td><b>ID Peserta</b></td>
+                    <td>${item.idpeserta}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Email</b></td>
+                    <td>${item.email}</td>
+                </tr>
+
+                <tr>
+                    <td><b>WhatsApp</b></td>
+                    <td>${item.whatsapp}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Jenis Kelamin</b></td>
+                    <td>${item.gender}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Status</b></td>
+                    <td>${item.status}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Institusi</b></td>
+                    <td>${item.institusi}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Program Studi</b></td>
+                    <td>${item.prodi}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Semester</b></td>
+                    <td>${item.semester}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Kota</b></td>
+                    <td>${item.kota}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Kode Pos</b></td>
+                    <td>${item.kodepos}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Tanggal Lahir</b></td>
+                    <td>${item.lahir}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Alamat</b></td>
+                    <td>${item.alamat}</td>
+                </tr>
+
+            </table>
+
+
+            <h3>Preferensi</h3>
+
+            <table>
+
+                <tr>
+                    <td><b>Hobi</b></td>
+                    <td>${item.hobi || "-"}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Minat Teknologi</b></td>
+                    <td>
+                        ${
+                            item.minat.length
+                            ?
+                            item.minat.join(", ")
+                            :
+                            "-"
+                        }
+                    </td>
+                </tr>
+
+            </table>
+
+
+            <h3>Detail Registrasi</h3>
+
+            <table>
+
+                <tr>
+                    <td><b>Workshop</b></td>
+                    <td>${item.workshop}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Tiket</b></td>
+                    <td>${item.ticket}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Pembayaran</b></td>
+                    <td>${item.payment}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Nama Pengirim</b></td>
+                    <td>${item.pemilik}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Tanggal Pembayaran</b></td>
+                    <td>${item.tanggalBayar}</td>
+                </tr>
+
+                <tr>
+                    <td><b>No. Referensi</b></td>
+                    <td>${item.referensi}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Total</b></td>
+                    <td class="total">
+                        ${rupiah(item.total)}
+                    </td>
+                </tr>
+
+            </table>
+
+
+            <br>
+
+            <p class="center">
+                📅 21 November 2026<br>
+                📍 Medan, Sumatera Utara
+            </p>
+
+            <br>
+
+            <p class="center">
+                Terima kasih telah melakukan registrasi
+                di TECHNOVA 2026 💚
+            </p>
+
+        </div>
+
+        <script>
+            window.onload = function(){
+                window.print();
+            }
+        <\/script>
+
+    </body>
+
+    </html>
+
+    `;
+
+
+    const printWindow =
+        window.open(
+            "",
+            "_blank",
+            "width=800,height=900"
+        );
+
+    printWindow.document.write(receipt);
+
+    printWindow.document.close();
+
+}
+
+
+/* ===============================
+   INITIAL DISPLAY
+================================ */
+
+displayData();
+
+calculateTotal();
+
+</script>
+
+</body>
+</html>
