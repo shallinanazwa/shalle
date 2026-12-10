@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEARTS2HEARTS | Selin Fashion Store 💗</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Global Styles & Cute ENHYPEN Theme */
+    :root {
+      --bg-color: #fff0f5;
+      --card-bg: #ffffff;
+      --primary-pink: #ff85a1;
+      --accent-purple: #b5e2fa;
+      --cute-purple: #9d4edd;
+      --gold-star: #ffb703;
+      --text-color: #4a4e69;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    /* Cute Background Animation */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 15% 20%, rgba(255, 183, 178, 0.4) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 80%, rgba(226, 240, 203, 0.4) 0%, transparent 40%),
+                  radial-gradient(circle at 50% 50%, rgba(199, 206, 234, 0.3) 0%, transparent 50%);
+      z-index: -1;
+      animation: cuteFloat 10s infinite alternate ease-in-out;
+    }
+
+    @keyframes cuteFloat {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.03) translateY(-10px); }
+    }
+
+    /* Header & Animated Logo */
+    header {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      box-shadow: 0 8px 20px rgba(255, 133, 161, 0.3);
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow: 3px 3px 0px var(--primary-pink);
+      animation: bounceTitle 2s infinite alternate;
+    }
+
+    @keyframes bounceTitle {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-6px); }
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #6d597a;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      border-bottom: 2px solid var(--primary-pink);
+    }
+
+    nav a {
+      color: var(--text-color);
+      margin: 0 10px;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    nav a:hover, nav a.active {
+      color: white;
+      background-color: var(--primary-pink);
+      box-shadow: 0 4px 12px rgba(255, 133, 161, 0.4);
+      transform: scale(1.05);
+    }
+
+    /* Container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 10px;
+    }
+
+    .page-section {
+      display: none;
+      animation: popIn 0.5s ease-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    h2.section-title {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.2rem;
+      color: var(--cute-purple);
+      margin-bottom: 25px;
+    }
+
+    /* Search Bar */
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto 30px auto;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 20px 14px 45px;
+      border: 2px solid var(--primary-pink);
+      border-radius: 30px;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 4px 15px rgba(255, 133, 161, 0.2);
+      transition: all 0.3s;
+    }
+
+    .search-box input:focus {
+      box-shadow: 0 4px 20px rgba(157, 78, 221, 0.4);
+      border-color: var(--cute-purple);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary-pink);
+      font-size: 1.2rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(161, 196, 253, 0.4);
+      margin-bottom: 35px;
+    }
+
+    .hero h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: #3d5a80;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #2b2d42;
+      font-size: 1.1rem;
+    }
+
+    /* ENHYPEN Members Section */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    .member-card {
+      background: white;
+      padding: 12px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      border: 2px solid #ffccd5;
+      transition: all 0.3s ease;
+      animation: cuteWiggle 4s infinite alternate ease-in-out;
+    }
+
+    .member-card:hover {
+      transform: translateY(-8px) rotate(2deg);
+      border-color: var(--primary-pink);
+      box-shadow: 0 8px 20px rgba(255, 133, 161, 0.4);
+    }
+
+    @keyframes cuteWiggle {
+      0% { transform: rotate(-1deg); }
+      100% { transform: rotate(1deg); }
+    }
+
+    .member-card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-pink);
+      margin-bottom: 8px;
+    }
+
+    .member-card h4 {
+      margin: 5px 0 0 0;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--cute-purple);
+    }
+
+    /* Product Grid */
+    .produk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 18px;
+      text-align: center;
+      padding: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+      border: 2px solid #ffe5ec;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(255, 133, 161, 0.3);
+      border-color: var(--primary-pink);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .card h3, .card h4 {
+      margin: 10px 0 5px;
+      color: #333;
+      font-size: 1.1rem;
+    }
+
+    .card .size-tag {
+      display: inline-block;
+      background-color: #ffccd5;
+      color: #c9184a;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 6px 0;
+    }
+
+    .card .price {
+      color: var(--cute-purple);
+      font-size: 1.15rem;
+      font-weight: bold;
+      margin: 6px 0 12px 0;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, var(--primary-pink), var(--cute-purple));
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Fredoka', sans-serif;
+      width: 100%;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(157, 78, 221, 0.3);
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 15px rgba(255, 133, 161, 0.5);
+    }
+
+    /* About & Reviews */
+    .about-content {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      border: 2px solid #e2ece9;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: white;
+      border-radius: 15px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--primary-pink);
+    }
+
+    .review-card h4 {
+      margin: 0 0 5px;
+      color: var(--cute-purple);
+    }
+
+    .stars {
+      color: var(--gold-star);
+      margin-bottom: 10px;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .contact-card {
+      background: white;
+      border: 2px solid #ffccd5;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      width: 270px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(255, 133, 161, 0.3);
+    }
+
+    .contact-card i {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-card.wa i { color: #25D366; }
+    .contact-card.ig i { color: #E1306C; }
+    .contact-card.tiktok i { color: #000000; }
+
+    .contact-card a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 20px;
+      background: linear-gradient(45deg, var(--primary-pink), var(--cute-purple));
+      color: white;
+      text-decoration: none;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Footer */
+    footer {
+      background-color: white;
+      color: var(--text-color);
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 2px solid #ffccd5;
+    }
+
+
+    .flash-banner{max-width:760px;margin:-8px auto 25px;padding:12px 18px;text-align:center;border-radius:18px;background:linear-gradient(90deg,#dff3ff,#eef8ff,#d9efff);color:#47799c;border:2px solid #b9def5;box-shadow:0 6px 18px rgba(103,168,210,.15);animation:flashGlow 2s infinite alternate}
+    .flash-banner strong{color:#4e91c2}
+    @keyframes flashGlow{from{transform:scale(1)}to{transform:scale(1.015)}}
+    .product-meta{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}
+    .rating{display:inline-block;padding:5px 10px;border-radius:999px;background:#fff3c9;color:#d28a17;font-size:.82rem;font-weight:700}
+    .flash-sale{display:inline-block;padding:5px 10px;border-radius:999px;background:#dff3ff;color:#4387b7;font-size:.78rem;font-weight:800;animation:salePulse 1.7s infinite}
+    @keyframes salePulse{50%{transform:scale(1.06)}}
+    .product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .product-actions .btn{font-size:.82rem;padding:10px 8px}
+    .cart-btn{background:linear-gradient(45deg,#ff8fbe,#b78ae8)}
+    .buy-now-btn{background:linear-gradient(45deg,#75b9e8,#9ccdf0)}
+    .soft-blue-butterfly{color:#8fc9ff;text-shadow:0 0 8px rgba(143,201,255,.7);filter:hue-rotate(155deg) saturate(.55) brightness(1.15)}
+    @media(max-width:520px){.product-actions{grid-template-columns:1fr}}
+
+    /* HEARTS2HEARTS THEME */
+    :root {
+      --bg-color: #fff7fc;
+      --card-bg: rgba(255,255,255,.94);
+      --primary-pink: #ff7eb6;
+      --accent-purple: #d7b5ff;
+      --cute-purple: #9b6bd3;
+      --gold-star: #ffb84d;
+      --text-color: #49384f;
+      --heart-red: #f06292;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 210, 235, .7), transparent 30%),
+        radial-gradient(circle at 90% 30%, rgba(220, 200, 255, .55), transparent 32%),
+        linear-gradient(135deg, #fff8fc, #f8f0ff);
+    }
+
+    header {
+      background: linear-gradient(135deg, #f9b4d5 0%, #d9b8ff 55%, #ffd2e8 100%);
+      overflow: hidden;
+    }
+
+    .sparkle-line { font-size: 1.3rem; letter-spacing: 8px; animation: sparkle 2s infinite; }
+    .header-badge {
+      display:inline-block; margin-top:12px; padding:7px 15px; border-radius:999px;
+      background:rgba(255,255,255,.45); color:#6f4b83; font-size:.78rem; font-weight:700;
+      letter-spacing:1px;
+    }
+    @keyframes sparkle { 50% { transform: scale(1.12); opacity:.7; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,224,240,.96), rgba(230,216,255,.96));
+      border: 2px solid rgba(255,255,255,.9);
+    }
+
+    .vibe-card { min-height: 150px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .vibe-card p { margin:5px 0 0; font-size:.82rem; color:#76627e; }
+    .vibe-icon { font-size:2.5rem; color:var(--primary-pink); animation: heartPulse 1.8s infinite; }
+    @keyframes heartPulse { 50% { transform:scale(1.16) rotate(-4deg); } }
+
+    .cart-nav span {
+      display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px;
+      padding:0 6px; border-radius:999px; background:#ff7eb6; color:#fff; font-size:.72rem;
+    }
+
+    .checkout-layout { display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:start; }
+    .cart-panel, .checkout-panel {
+      background:rgba(255,255,255,.94); border:2px solid #ffd6e8; border-radius:24px;
+      padding:22px; box-shadow:0 10px 28px rgba(171,112,171,.12);
+    }
+    .panel-title { font-family:'Fredoka',sans-serif; font-size:1.35rem; color:#8b5bb4; margin-bottom:15px; }
+    .cart-row {
+      display:grid; grid-template-columns:76px 1fr auto; gap:12px; align-items:center;
+      padding:12px 0; border-bottom:1px dashed #e7cde0;
+    }
+    .cart-row img { width:76px; height:76px; object-fit:cover; border-radius:15px; border:2px solid #ffd5e8; }
+    .cart-name { font-weight:700; }
+    .cart-price { color:#9b6bd3; font-weight:700; margin-top:3px; }
+    .qty-controls { display:flex; align-items:center; gap:7px; margin-top:7px; }
+    .qty-controls button, .remove-btn {
+      border:0; cursor:pointer; border-radius:10px; padding:5px 9px; background:#ffe2ef; color:#8b4d71; font-weight:700;
+    }
+    .remove-btn { background:#f8d9e8; }
+    .empty-cart { text-align:center; padding:35px 10px; color:#9b829d; }
+    .checkout-panel label { display:block; margin:12px 0 6px; font-weight:600; color:#654b6c; }
+    .checkout-panel input, .checkout-panel textarea, .checkout-panel select {
+      width:100%; padding:11px 13px; border:2px solid #f0d6e7; border-radius:13px; outline:none;
+      font-family:'Poppins',sans-serif; background:#fffafd;
+    }
+    .checkout-panel input:focus, .checkout-panel textarea:focus, .checkout-panel select:focus { border-color:#c99ce8; }
+    .payment-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .pay-option {
+      margin:0 !important; padding:10px; border:1px solid #efd8e9; border-radius:12px;
+      background:#fff8fc; cursor:pointer;
+    }
+    .pay-option input { width:auto; }
+    .payment-info { margin-top:10px; padding:10px; border-radius:12px; background:#f7efff; color:#74547d; font-size:.85rem; }
+    .voucher-row { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:14px; }
+    .small-btn { border:0; border-radius:12px; padding:10px 14px; cursor:pointer; background:#d9b8ff; color:#fff; font-weight:700; }
+    .voucher-message { min-height:20px; margin-top:6px; font-size:.82rem; color:#a64c7d; }
+    .summary { margin-top:18px; border-top:1px solid #efdce8; padding-top:12px; }
+    .summary > div { display:flex; justify-content:space-between; gap:15px; margin:8px 0; }
+    .summary .total { font-size:1.15rem; color:#8b5bb4; padding-top:8px; border-top:2px solid #f2d7e8; }
+    .checkout-btn { margin-top:15px; }
+    .secondary-btn { margin-top:8px; background:linear-gradient(45deg,#c5a4df,#eaa8c7); }
+    .receipt-window {
+      font-family: "Courier New", monospace; width: 360px; max-width:92vw; margin:20px auto;
+      background:#fff; padding:18px; color:#222; border:1px dashed #777;
+    }
+    .receipt-window h2 { text-align:center; margin:0 0 4px; }
+    .receipt-window .line { border-top:1px dashed #555; margin:10px 0; }
+    .receipt-window .r { display:flex; justify-content:space-between; gap:10px; }
+    .butterfly {
+      position:fixed; z-index:0; pointer-events:none; font-size:28px; opacity:.55;
+      filter: drop-shadow(0 3px 4px rgba(160,100,180,.15));
+      animation: flyButterfly linear infinite;
+    }
+    @keyframes flyButterfly {
+      0% { transform:translate(0, 105vh) rotate(0deg); }
+      25% { transform:translate(12vw, 70vh) rotate(10deg); }
+      50% { transform:translate(-8vw, 42vh) rotate(-10deg); }
+      75% { transform:translate(18vw, 18vh) rotate(8deg); }
+      100% { transform:translate(-10vw, -15vh) rotate(-8deg); }
+    }
+    @media(max-width:800px) {
+      .checkout-layout { grid-template-columns:1fr; }
+      .payment-options { grid-template-columns:1fr; }
+    }
+
+  
+/* ✨ Magical Fairy + Soft Blue Butterfly Background */
+.magic-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.fairy {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  left: -100px;
+  top: 18%;
+  opacity: .9;
+  filter: drop-shadow(0 0 9px rgba(190,225,255,.95));
+  animation: fairyFly 18s linear infinite, fairyFloat 2.4s ease-in-out infinite;
+}
+.fairy::before {
+  content: "🧚‍♀️";
+  position: absolute;
+  font-size: 48px;
+  left: 12px;
+  top: 12px;
+}
+.fairy::after {
+  content: "✦ ･ﾟ✧";
+  position: absolute;
+  color: #dff4ff;
+  font-size: 18px;
+  left: 0;
+  top: 2px;
+  letter-spacing: 7px;
+  animation: sparkle 1s ease-in-out infinite alternate;
+}
+.fairy.fairy2 {
+  top: 64%;
+  transform: scale(.72);
+  animation-duration: 23s, 2.8s;
+  animation-delay: -7s, -.5s;
+}
+.fairy.fairy3 {
+  top: 38%;
+  transform: scale(.52);
+  animation-duration: 28s, 3.1s;
+  animation-delay: -15s, -1s;
+}
+@keyframes fairyFly {
+  0% { left: -110px; }
+  25% { left: 25%; }
+  50% { left: 55%; }
+  75% { left: 78%; }
+  100% { left: 110%; }
+}
+@keyframes fairyFloat {
+  0%,100% { margin-top: 0; }
+  50% { margin-top: -22px; }
+}
+@keyframes sparkle {
+  from { opacity: .35; transform: scale(.75) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1.25) rotate(8deg); }
+}
+.soft-butterfly {
+  position: absolute;
+  font-size: 27px;
+  color: #9edcff;
+  text-shadow: 0 0 6px #d8f4ff, 0 0 13px rgba(130,205,255,.9);
+  opacity: .8;
+  filter: saturate(.75);
+  animation: butterflyDrift 13s ease-in-out infinite;
+}
+.soft-butterfly::before {
+  content: "🦋";
+}
+.soft-butterfly.b1 { left: 7%; top: 22%; animation-duration: 14s; }
+.soft-butterfly.b2 { left: 88%; top: 30%; animation-duration: 17s; animation-delay: -4s; transform: scale(.75); }
+.soft-butterfly.b3 { left: 17%; top: 78%; animation-duration: 19s; animation-delay: -8s; transform: scale(.65); }
+.soft-butterfly.b4 { left: 76%; top: 72%; animation-duration: 16s; animation-delay: -11s; transform: scale(.9); }
+.soft-butterfly.b5 { left: 46%; top: 12%; animation-duration: 21s; animation-delay: -5s; transform: scale(.55); }
+@keyframes butterflyDrift {
+  0%,100% { transform: translate(0,0) rotate(-7deg) scale(1); }
+  25% { transform: translate(35px,-28px) rotate(9deg) scale(1.05); }
+  50% { transform: translate(-15px,-55px) rotate(-4deg) scale(.92); }
+  75% { transform: translate(45px,-20px) rotate(8deg) scale(1.08); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ✨ Magical animated background -->
+<div class="magic-sky" aria-hidden="true">
+  <div class="fairy"></div>
+  <div class="fairy fairy2"></div>
+  <div class="fairy fairy3"></div>
+  <span class="soft-butterfly b1"></span>
+  <span class="soft-butterfly b2"></span>
+  <span class="soft-butterfly b3"></span>
+  <span class="soft-butterfly b4"></span>
+  <span class="soft-butterfly b5"></span>
+</div>
+
+
+  <div class="butterfly soft-blue-butterfly" style="left:5%;animation-duration:16s;animation-delay:-2s;">🦋</div>
+  <div class="butterfly soft-blue-butterfly" style="left:22%;animation-duration:20s;animation-delay:-9s;font-size:22px;">🦋</div>
+  <div class="butterfly soft-blue-butterfly" style="left:48%;animation-duration:18s;animation-delay:-5s;">🦋</div>
+  <div class="butterfly soft-blue-butterfly" style="left:70%;animation-duration:22s;animation-delay:-13s;font-size:24px;">🦋</div>
+  <div class="butterfly soft-blue-butterfly" style="left:88%;animation-duration:17s;animation-delay:-7s;">🦋</div>
+
+
+  <!-- Header -->
+  <header>
+    <div class="sparkle-line">♡ ✦ ♡ ✦ ♡</div>
+    <h1>HEARTS2HEARTS</h1>
+    <p>💗 Selin Fashion Store — Cute, Trendy & Lovely 💗</p>
+    <div class="header-badge">FASHION STORE • ITMI MEDAN</div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#beranda" class="nav-link active" onclick="showPage('beranda', this)">Beranda</a>
+    <a href="#produk" class="nav-link" onclick="showPage('produk', this)">Produk</a>
+    <a href="#tentang" class="nav-link" onclick="showPage('tentang', this)">Tentang Kami</a>
+    <a href="#keranjang" class="nav-link cart-nav" onclick="showPage('keranjang', this)">🛍️ Keranjang <span id="cartCount">0</span></a>
+    <a href="#kontak" class="nav-link" onclick="showPage('kontak', this)">Kontak</a>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- BERANDA -->
+    <section id="beranda" class="page-section active">
+      <div class="hero">
+        <h2>💗 LOVE YOUR STYLE WITH HEARTS2HEARTS 💗</h2>
+        <p>Temukan outfit cute, kekinian, & trendy dengan harga terjangkau. Jangan lupa klaim voucher <strong>HEART20</strong> untuk diskon 20%! 💕</p>
+      </div>
+
+      <h2 class="section-title">💞 HEARTS2HEARTS VIBES 💞</h2>
+      <div class="members-grid">
+        <div class="member-card vibe-card"><div class="vibe-icon">♡</div><h4>Lovely</h4><p>Style yang manis & effortless</p></div>
+        <div class="member-card vibe-card"><div class="vibe-icon">✦</div><h4>Trendy</h4><p>Outfit kekinian untuk daily look</p></div>
+        <div class="member-card vibe-card"><div class="vibe-icon">♥</div><h4>Comfort</h4><p>Nyaman dipakai sepanjang hari</p></div>
+        <div class="member-card vibe-card"><div class="vibe-icon">❀</div><h4>Sweet</h4><p>Detail cute untuk gaya kamu</p></div>
+        <div class="member-card vibe-card"><div class="vibe-icon">♡</div><h4>Easy Shop</h4><p>Tambah keranjang dengan sekali klik</p></div>
+        <div class="member-card vibe-card"><div class="vibe-icon">✿</div><h4>Fast Delivery</h4><p>Pilih kurir favoritmu</p></div>
+      </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section id="produk" class="page-section">
+      <h2 class="section-title">🛍️ Katalog Produk Selin 🛍️</h2><div class="flash-banner">⚡ FLASH SALE <strong>DISKON 20%</strong> • Gunakan voucher <strong>HEART20</strong> 💗</div>
+      
+      <!-- Fitur Pencarian -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" onkeyup="searchProduct()" placeholder="Cari nama baju selin...">
+      </div>
+
+      <div class="produk-grid" id="productGrid">
+
+        <div class="card">
+          <img src="kaos spiderman.jpg" alt="Kaos Spiderman">
+          <h3>Kaos Spiderman</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 48.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="couke.jpg" alt="Blouse Wanita Tosca">
+          <h3>Blouse Wanita Tosca</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 40.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="polmer.jpg" alt="Blouse Polkadot Merah">
+          <h3>Blouse Polkadot Merah</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="white.jpg" alt="Blouse Putih">
+          <h3>Blouse Putih</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL, Jumbo</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 98.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="hitput.jpg" alt="Blouse Hitam Putih">
+          <h3>Blouse Wanita Hitam Putih</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="Cream Bow.jpg" alt="Blouse Cream">
+          <h3>Blouse Wanita Cream</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="Brown Short.jpg" alt="Blouse Coklat">
+          <h3>Blouse Wanita Coklat</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="green1.jpg" alt="Blouse Hijau">
+          <h3>Blouse Pita Hijau</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="Kaos Polo2.jpg" alt="Kaos Polo Pria">
+          <h3>Baju Kaos Pria</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL, Jumbo</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 50.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="kaos baju about.jpg" alt="Kaos About You">
+          <h3>Kaos About You</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 48.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="poplin.jpg" alt="Blouse Poplin">
+          <h3>Blouse Wanita Poplin</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 109.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="batik.jpg" alt="Blouse Batik">
+          <h3>Blouse Batik</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="dress1.jpg" alt="Dress Wanita">
+          <h3>Dress Wanita Modern</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="Grey Ribbon.jpg" alt="Blouse Grey Ribbon">
+          <h3>Blouse Grey Ribbon</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="cheongsam.jpg" alt="Cheongsam">
+          <h3>Baju Cheongsam</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL, Jumbo</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 1.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="doll.jpg" alt="Doll Sleeve">
+          <h3>Doll Sleeve</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="bati1.jpg" alt="Baju Tidur Anak">
+          <h3>Baju Tidur Anak Modern</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="bakur1.jpg" alt="Baju Kurung 1">
+          <h3>Baju Kurung Malaysia</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="bakur2.jpg" alt="Baju Kurung 2">
+          <h3>Baju Kurung Malay</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="dress2.jpg" alt="Dress Modern">
+          <h3>Dress Wanita Modern</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="ke1.jpg" alt="Kemeja Slim">
+          <h3>Kemeja Slim Wanita</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL, Jumbo</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 1.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="ke2.jpg" alt="Kemeja Stripe">
+          <h3>Kemeja Pria Stripe</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="romwe.jpg" alt="Kemeja Romwe">
+          <h3>Kemeja Romwe Men</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="kaos chi.jpg" alt="Kaos Chicago">
+          <h3>Kaos Pria Chicago</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="tun.jpg" alt="Tunik Seraya">
+          <h3>Tunik Seraya</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="kaoscou.jpg" alt="Kaos Couple">
+          <h3>Kaos Couple</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="cou3.jpg" alt="Baju Couple Jumbo">
+          <h3>Baju Couple</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL, Jumbo</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 1.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="jer.jpg" alt="Jersey">
+          <h3>Jersey Hearts2Hearts</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="kepo.jpg" alt="Couple Pria Wanita">
+          <h3>Baju Couple PRIA & WANITA</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL, Jumbo</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 1.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="cou2.jpg" alt="Baju Couple 2">
+          <h3>Baju Couple</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="cou.jpg" alt="Baju Couple 1">
+          <h3>Baju Couple</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL, Jumbo</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 1.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="das2.jpg" alt="Daster Anak">
+          <h3>Daster Anak-Anak</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="bati1.jpg" alt="Baju Tidur Motif">
+          <h3>Baju Tidur Motif</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 150.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+        <div class="card">
+          <img src="das1.jpg" alt="Daster Kekinian">
+          <h3>Baju Daster Kekinian</h3>
+          <span class="size-tag">Ukuran Baju: S, L, XL</span>
+          <div class="product-meta"><span class="rating">★ 4.9</span><span class="flash-sale">⚡ FLASH SALE</span></div><p class="price">Rp 95.000</p>
+          <div class="product-actions"><button class="btn cart-btn" onclick="addToCartFromCard(this)">♡ Tambah ke Keranjang</button><button class="btn buy-now-btn" onclick="buyNowFromCard(this)">💗 Beli Sekarang</button></div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- KERANJANG & CHECKOUT -->
+    <section id="keranjang" class="page-section">
+      <h2 class="section-title">🛍️ Keranjang Belanja 💗</h2>
+      <div class="checkout-layout">
+        <div class="cart-panel">
+          <div class="panel-title">♡ Produk Pilihanmu</div>
+          <div id="cartItems"></div>
+          <div id="emptyCart" class="empty-cart">Keranjang masih kosong 💕<br><small>Yuk pilih outfit favoritmu!</small></div>
+        </div>
+
+        <div class="checkout-panel">
+          <div class="panel-title">💳 Checkout</div>
+          <label>Nama Pembeli</label>
+          <input id="buyerName" type="text" placeholder="Nama lengkap">
+
+          <label>No. WhatsApp</label>
+          <input id="buyerPhone" type="tel" placeholder="08xxxxxxxxxx">
+
+          <label>Alamat Pengantaran</label>
+          <textarea id="buyerAddress" rows="3" placeholder="Alamat lengkap pengantaran"></textarea>
+
+          <label>Metode Pengantaran</label>
+          <select id="shippingMethod" onchange="updateCart()">
+            <option value="Gojek">🛵 Gojek</option>
+            <option value="Grab">🛵 Grab</option>
+            <option value="J&T Express">📦 J&T Express</option>
+          </select>
+
+          <label>Metode Pembayaran</label>
+          <div class="payment-options">
+            <label class="pay-option"><input type="radio" name="payment" value="QRIS" checked onchange="showPaymentInfo()"> 📱 QRIS</label>
+            <label class="pay-option"><input type="radio" name="payment" value="DANA" onchange="showPaymentInfo()"> 💙 DANA</label>
+            <label class="pay-option"><input type="radio" name="payment" value="GoPay" onchange="showPaymentInfo()"> 💚 GoPay</label>
+            <label class="pay-option"><input type="radio" name="payment" value="OVO" onchange="showPaymentInfo()"> 💜 OVO</label>
+          </div>
+          <div id="paymentInfo" class="payment-info">QRIS dipilih. Setelah checkout, ikuti instruksi pembayaran yang tersedia.</div>
+
+          <div class="voucher-row">
+            <input id="voucherCode" type="text" placeholder="Kode voucher (HEART20)">
+            <button class="small-btn" onclick="applyVoucher()">Pakai</button>
+          </div>
+          <div id="voucherMessage" class="voucher-message"></div>
+
+          <div class="summary">
+            <div><span>Subtotal</span><strong id="subtotal">Rp 0</strong></div>
+            <div><span>Diskon 20%</span><strong id="discount">Rp 0</strong></div>
+            <div><span>Pengantaran</span><strong id="shippingCost">Rp 0</strong></div>
+            <div class="total"><span>Total</span><strong id="grandTotal">Rp 0</strong></div>
+          </div>
+
+          <button class="btn checkout-btn" onclick="checkout()">💗 Checkout & Cetak Struk</button>
+          <button class="btn secondary-btn" onclick="printReceipt()">🖨️ Cetak Struk</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG KAMI -->
+    <section id="tentang" class="page-section">
+      <h2 class="section-title">🌸 Tentang Kami 🌸</h2>
+      <div class="about-content">
+        <p>Selamat datang di <strong>Toko Baju Syantik Selin</strong>, tempat belanja baju terbaik persembahan Mahasiswa ITMI Medan. Kami menyediakan aneka pakaian modern, estetik, dan adem dengan harga terjangkau!</p>
+        <p>Dikombinasikan dengan sentuhan visual bertema <strong>Hearts2Hearts</strong>, kami berusaha menghadirkan suasana belanja yang ceria, mudah, dan menyenangkan.</p>
+      </div>
+
+      <h2 class="section-title">💬 Ulasan Pelanggan 💬</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <h4>Siti Aisyah</h4>
+          <div class="stars">★★★★★</div>
+          <p>"Pilihan ukurannya pas banget dari S sampai XL. Bahannya adem dan pengiriman dari Medan cepat sekali!"</p>
+        </div>
+
+        <div class="review-card">
+          <h4>Rian Hidayat</h4>
+          <div class="stars">★★★★★</div>
+          <p>"Kaosnya keren banget dan ada fitur carinya jadi makin mudah milih baju yang mau dibeli."</p>
+        </div>
+
+        <div class="review-card">
+          <h4>Nabila Putri</h4>
+          <div class="stars">★★★★★</div>
+          <p>"Model bajunya cantik dan kekinian. Belanjanya juga praktis karena bisa langsung masuk keranjang, pilih pembayaran, dan atur kurir sendiri."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="page-section">
+      <h2 class="section-title">📞 Hubungi Kami 📞</h2>
+      <div class="contact-container">
+        
+        <!-- WhatsApp -->
+        <div class="contact-card wa">
+          <i class="fa-brands fa-whatsapp"></i>
+          <h3>WhatsApp</h3>
+          <p>+62 895-3763-77042</p>
+          <a href="https://wa.me/62895376377042" target="_blank">Chat WhatsApp</a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="contact-card ig">
+          <i class="fa-brands fa-instagram"></i>
+          <h3>Instagram</h3>
+          <p>@shallina.nzw</p>
+          <a href="https://instagram.com/shallina.nzw" target="_blank">Instagram</a>
+        </div>
+
+        <!-- TikTok -->
+        <div class="contact-card tiktok">
+          <i class="fa-brands fa-tiktok"></i>
+          <h3>TikTok</h3>
+          <p>@shjiroo_w</p>
+          <a href="https://tiktok.com/@shjiroo_w" target="_blank">TikTok</a>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Toko Baju Syantik Selin | Semua Hak Dilindungi oleh Pak Marno dan Siti Hajar</p>
+  </footer>
+
+  <!-- JavaScript -->
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('selinCart') || '[]');
+    let voucherApplied = false;
+    const shippingCosts = { "Gojek": 12000, "Grab": 12000, "J&T Express": 10000 };
+
+    function showPage(pageId, element) {
+      document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+      if (element) element.classList.add('active');
+      if (pageId === 'keranjang') updateCart();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function searchProduct() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('#productGrid .card').forEach(card => {
+        const title = card.querySelector('h3');
+        card.style.display = title && title.textContent.toLowerCase().includes(input) ? '' : 'none';
+      });
+    }
+
+    function addToCartFromCard(button) {
+      const card = button.closest('.card');
+      const name = card.querySelector('h3').textContent.trim();
+      const priceText = card.querySelector('.price').textContent.replace(/[^\d]/g, '');
+      const price = Number(priceText);
+      const image = card.querySelector('img').getAttribute('src');
+      const sizes = card.querySelector('.size-tag')?.textContent || 'S, L, XL';
+
+      const existing = cart.find(item => item.name === name && item.image === image);
+      if (existing) existing.qty++;
+      else cart.push({name, price, image, sizes, qty:1});
+
+      saveCart();
+      updateCart();
+      showPage('keranjang', document.querySelector('.cart-nav'));
+      alert(`♡ ${name} ditambahkan ke keranjang!`);
+    }
+
+
+    function buyNowFromCard(button) {
+      const card = button.closest('.card');
+      const name = card.querySelector('h3').textContent.trim();
+      const price = Number(card.querySelector('.price').textContent.replace(/[^\d]/g, ''));
+      const image = card.querySelector('img').getAttribute('src');
+      const sizes = card.querySelector('.size-tag')?.textContent || 'S, L, XL';
+      cart = [{name, price, image, sizes, qty:1}];
+      voucherApplied = false;
+      document.getElementById('voucherCode').value = '';
+      document.getElementById('voucherMessage').textContent = '';
+      saveCart();
+      updateCart();
+      showPage('keranjang', document.querySelector('.cart-nav'));
+      setTimeout(() => document.getElementById('buyerName')?.focus(), 350);
+    }
+
+    function changeQty(index, amount) {
+      cart[index].qty += amount;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveCart(); updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart(); updateCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('selinCart', JSON.stringify(cart));
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function getPayment() {
+      return document.querySelector('input[name="payment"]:checked')?.value || 'QRIS';
+    }
+
+    function updateCart() {
+      const list = document.getElementById('cartItems');
+      const empty = document.getElementById('emptyCart');
+      if (!list) return;
+
+      document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+      list.innerHTML = '';
+
+      if (!cart.length) {
+        empty.style.display = 'block';
+      } else {
+        empty.style.display = 'none';
+        cart.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+          row.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+              <div class="cart-name">${item.name}</div>
+              <div class="cart-price">${formatRupiah(item.price)}</div>
+              <div class="qty-controls">
+                <button onclick="changeQty(${index},-1)">−</button>
+                <strong>${item.qty}</strong>
+                <button onclick="changeQty(${index},1)">+</button>
+                <button class="remove-btn" onclick="removeFromCart(${index})">Hapus</button>
+              </div>
+            </div>
+            <strong>${formatRupiah(item.price * item.qty)}</strong>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = voucherApplied ? subtotal * 0.20 : 0;
+      const shipping = cart.length ? (shippingCosts[document.getElementById('shippingMethod')?.value] || 0) : 0;
+      const total = Math.max(0, subtotal - discount + shipping);
+
+      document.getElementById('subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('discount').textContent = '-' + formatRupiah(discount);
+      document.getElementById('shippingCost').textContent = formatRupiah(shipping);
+      document.getElementById('grandTotal').textContent = formatRupiah(total);
+    }
+
+    function applyVoucher() {
+      const code = document.getElementById('voucherCode').value.trim().toUpperCase();
+      const msg = document.getElementById('voucherMessage');
+      if (code === 'HEART20') {
+        voucherApplied = true;
+        msg.textContent = '♡ Voucher HEART20 berhasil! Diskon 20% aktif.';
+        msg.style.color = '#a64c7d';
+      } else {
+        voucherApplied = false;
+        msg.textContent = 'Kode voucher tidak valid. Coba HEART20 💗';
+        msg.style.color = '#b34b65';
+      }
+      updateCart();
+    }
+
+    function showPaymentInfo() {
+      const payment = getPayment();
+      const messages = {
+        QRIS: '📱 QRIS dipilih. Pada demo ini pembayaran belum terhubung ke payment gateway.',
+        DANA: '💙 DANA dipilih. Masukkan nomor/akun DANA saat proses pembayaran sebenarnya.',
+        GoPay: '💚 GoPay dipilih. Pembayaran aktual memerlukan integrasi GoPay/payment gateway.',
+        OVO: '💜 OVO dipilih. Pembayaran aktual memerlukan integrasi OVO/payment gateway.'
+      };
+      document.getElementById('paymentInfo').textContent = messages[payment];
+    }
+
+    function checkout() {
+      if (!cart.length) {
+        alert('Keranjang masih kosong 💕');
+        return;
+      }
+      const name = document.getElementById('buyerName').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+      const address = document.getElementById('buyerAddress').value.trim();
+
+      if (!name || !phone || !address) {
+        alert('Lengkapi nama, nomor WhatsApp, dan alamat pengantaran terlebih dahulu.');
+        return;
+      }
+
+      printReceipt();
+      alert('Pesanan siap! Struk dibuka untuk dicetak. 💗');
+    }
+
+    function buildReceipt() {
+      const name = document.getElementById('buyerName').value.trim() || '-';
+      const phone = document.getElementById('buyerPhone').value.trim() || '-';
+      const address = document.getElementById('buyerAddress').value.trim() || '-';
+      const shipping = document.getElementById('shippingMethod').value;
+      const payment = getPayment();
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discount = voucherApplied ? subtotal * 0.20 : 0;
+      const shippingCost = cart.length ? (shippingCosts[shipping] || 0) : 0;
+      const total = Math.max(0, subtotal - discount + shippingCost);
+
+      const items = cart.map(item =>
+        `<div class="r"><span>${item.name} x${item.qty}</span><span>${formatRupiah(item.price * item.qty)}</span></div>`
+      ).join('');
+
+      return `
+        <div class="receipt-window">
+          <h2>HEARTS2HEARTS</h2>
+          <div style="text-align:center">SELIN FASHION STORE</div>
+          <div style="text-align:center;font-size:12px">ITMI MEDAN</div>
+          <div class="line"></div>
+          <div>Nama: ${name}</div>
+          <div>WA: ${phone}</div>
+          <div>Alamat: ${address}</div>
+          <div class="line"></div>
+          ${items}
+          <div class="line"></div>
+          <div class="r"><span>Subtotal</span><span>${formatRupiah(subtotal)}</span></div>
+          <div class="r"><span>Voucher</span><span>${voucherApplied ? '-20%' : '-'}</span></div>
+          <div class="r"><span>Diskon</span><span>-${formatRupiah(discount)}</span></div>
+          <div class="r"><span>Kurir (${shipping})</span><span>${formatRupiah(shippingCost)}</span></div>
+          <div class="r"><strong>TOTAL</strong><strong>${formatRupiah(total)}</strong></div>
+          <div class="line"></div>
+          <div>Pembayaran: ${payment}</div>
+          <div style="text-align:center;margin-top:15px">♡ Terima kasih sudah belanja ♡</div>
+        </div>
+      `;
+    }
+
+    function printReceipt() {
+      if (!cart.length) {
+        alert('Keranjang masih kosong 💕');
+        return;
+      }
+      const receipt = buildReceipt();
+      const printWindow = window.open('', '_blank', 'width=480,height=700');
+      if (!printWindow) {
+        alert('Popup diblokir browser. Izinkan pop-up untuk mencetak struk.');
+        return;
+      }
+      printWindow.document.write(`
+        <!DOCTYPE html><html><head><title>Struk HEARTS2HEARTS</title>
+        <style>
+          body{font-family:Arial,sans-serif;background:#fff;margin:0;padding:15px}
+          .receipt-window{font-family:"Courier New",monospace;width:360px;max-width:92vw;margin:auto;background:#fff;padding:18px;color:#222;border:1px dashed #777}
+          h2{text-align:center;margin:0 0 4px}.line{border-top:1px dashed #555;margin:10px 0}
+          .r{display:flex;justify-content:space-between;gap:10px;margin:5px 0}
+        </style></head><body>${receipt}</body></html>
+      `);
+      printWindow.document.close();
+      printWindow.focus();
+      setTimeout(() => printWindow.print(), 300);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCart();
+      showPaymentInfo();
+    });
+  </script>
+
+</body>
+</html>
